@@ -9,38 +9,38 @@ It helps coding agents inspect staged or unstaged diffs, infer the right commit 
 Install with the Skills CLI:
 
 ```bash
-npx skills add Fan-s-Collective/git-commit-skills
+npx skills add Fan-s-Collective/skills
 ```
 
 Install only this skill explicitly:
 
 ```bash
-npx skills add Fan-s-Collective/git-commit-skills --skill git-commit
+npx skills add Fan-s-Collective/skills --skill git-commit
 ```
 
 Install globally so it is available across projects:
 
 ```bash
-npx skills add Fan-s-Collective/git-commit-skills --skill git-commit --global
+npx skills add Fan-s-Collective/skills --skill git-commit --global
 ```
 
 ### Source Formats
 
 ```bash
 # GitHub shorthand
-npx skills add Fan-s-Collective/git-commit-skills
+npx skills add Fan-s-Collective/skills
 
 # Full GitHub URL
-npx skills add https://github.com/Fan-s-Collective/git-commit-skills
+npx skills add https://github.com/Fan-s-Collective/skills
 
 # Direct path to the skill
-npx skills add https://github.com/Fan-s-Collective/git-commit-skills/tree/main/skills/git-commit
+npx skills add https://github.com/Fan-s-Collective/skills/tree/main/skills/git-commit
 
 # Any git URL
-npx skills add git@github.com:Fan-s-Collective/git-commit-skills.git
+npx skills add git@github.com:Fan-s-Collective/skills.git
 
 # Local checkout
-npx skills add ./git-commit-skills
+npx skills add ./skills
 ```
 
 ### Options
