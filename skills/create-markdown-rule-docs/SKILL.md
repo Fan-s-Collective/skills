@@ -91,6 +91,8 @@ For reusable patterns and concrete project-aligned examples, read [references](r
 
 Keep each example focused on the documented rule. Cover the default behavior and important boundaries: empty and non-empty input, single-line and multi-line forms, nesting, punctuation, comments, code fences, inline code, frontmatter, and file boundaries when applicable.
 
+In the `Valid` and `Invalid` sections, use content in the document's language: English documents should use pure-English examples whenever possible, and Chinese documents should use pure-Chinese examples whenever possible. Retain English in a Chinese example (or Chinese in an English example) only when the example intentionally demonstrates a mixed-language scenario. Keep rule syntax, code identifiers, URLs, and other behavior-defining literals unchanged.
+
 For configurable rules, show a representative valid/invalid pair for every meaningful mode or option group. Include the ESLint rule configuration in a comment when it makes the example directly runnable.
 
 Examples must be traceable to rule tests or fixtures. Do not invent examples that the current implementation cannot classify.
