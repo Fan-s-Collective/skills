@@ -26,6 +26,8 @@ Then organize the description around reviewer questions:
 
 Use only the sections that add useful context. Add examples, before/after output, links, or screenshots when they make a behavior easier to understand. Read a repository's PR template, contribution guide, and recent PRs when available; follow their required structure and language.
 
+Do not add a section merely because it appears in the outline. If a change has no meaningful tests or other validation, omit `Tests`. For documentation-only changes, prefer a short, lightweight summary of what was updated and why; do not apply the full structure unless the change has substantial user or compatibility impact.
+
 ## Style
 
 - Lead with intent and impact, not a file-by-file diff summary.
@@ -36,30 +38,31 @@ Use only the sections that add useful context. Add examples, before/after output
 - Prefer short paragraphs and focused bullets. Explain each concept once.
 - Do not force a fixed heading order or template. Adapt the structure to the change and preserve repository-required headings.
 - Prefer a brief summary over an empty body. Leave the body empty only when explicitly requested or clearly allowed by repository convention for a self-explanatory change.
+- Keep documentation-only PRs simple and conversational when appropriate; reserve detailed problem, implementation, impact, and validation sections for changes that need them.
 
 ## Default Shape
 
-For a non-trivial change, adapt this outline as needed:
+For a non-trivial change, adapt this outline as needed. `Summary` is required; every other section is optional and should be included only when it adds decision-relevant information. A documentation-only PR may contain only `Summary`.
 
 ```md
-## Summary
+## Summary <!-- required -->
 
 <One concise paragraph describing the outcome and motivation.>
 
-## Problem
+## Problem <!-- optional: use when prior limitations or context matter -->
 
 <Previous limitation or context, when relevant.>
 
-## Changes
+## Changes <!-- optional: use when implementation work needs grouping -->
 
 - <Important behavior or user-facing change>
 - <Implementation or integration change grouped by responsibility>
 
-## Impact
+## Impact <!-- optional: use when compatibility or other effects matter -->
 
 <Compatibility, migration, performance, security, or other material effects.>
 
-## Tests
+## Tests <!-- optional: use when tests or other validation were performed -->
 
 - <Validation type>: <behavior or edge case covered>
 ```
