@@ -3,7 +3,9 @@
     "allow": [
       "Bash(git commit -m ':*)",
       "Bash(git push:*)",
-      "Bash(node -e \"console.log\\(require\\('./package.json'\\).name\\)\")"
+      "Bash(node -e \"console.log\\(require\\('./package.json'\\).name\\)\")",
+      "Bash(wc -l skills/create-pr-description/**/*)",
+      "Bash(git add:*)"
     ]
   }
 }
