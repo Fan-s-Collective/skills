@@ -73,7 +73,7 @@ Prefer named headings such as `### always`, `### maxItems`, or `### overrides`. 
 
 Use Markdown examples with a `md` fence. Pair examples by behavior:
 
-For reusable patterns and concrete project-aligned examples, read [references/documentation-examples.md](references/documentation-examples.md). Read it when drafting a new rule document, choosing an example shape, or reviewing whether coverage is sufficient; do not copy examples whose behavior is not supported by the current rule.
+For reusable patterns and concrete project-aligned examples, read [references](references/documentation-examples.md). Read it when drafting a new rule document, choosing an example shape, or reviewing whether coverage is sufficient; do not copy examples whose behavior is not supported by the current rule.
 
 ````md
 ## Valid
