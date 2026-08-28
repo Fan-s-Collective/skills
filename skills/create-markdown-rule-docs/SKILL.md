@@ -84,6 +84,8 @@ For reusable patterns and concrete project-aligned examples, read [references](r
 
 ## Invalid
 
+This example violates the documented rule:
+
 ```md
 错误的 Markdown
 ```
@@ -103,14 +105,13 @@ State whether the rule is autofixable and describe the exact scope of changes: w
 
 ## Bilingual Synchronization
 
-Treat `docs/rules/en/<rule>.md` as the structural and terminology source. Keep the Chinese document at `docs/rules/zh/<rule>.md` semantically equivalent:
+Treat `docs/rules/zh/<rule>.md` as the structural and terminology source. Keep the English document at `docs/rules/en/<rule>.md` semantically equivalent:
 
-- Match section order and example coverage.
+- Match section order and behavior coverage, while allowing each language document to use its own natural prose and examples.
 - Preserve rule IDs, option names, enum values, code, and URLs exactly.
-- Translate prose and headings consistently; do not change behavior in translation.
+- Translate the explanation and headings consistently; do not change behavior in translation. English prose and examples should follow English writing conventions, and Chinese prose and examples should follow Chinese writing conventions.
+- Do not copy Chinese examples into the English document merely to make the blocks identical. Keep behavior-defining syntax and literals unchanged when the example depends on them.
 - Update both files in the same change.
-
-Use stable terms such as “自定义容器” for custom container, “围栏代码块” for fenced code block, “行内元素” for inline element, and “自动修复” for autofix.
 
 ## Verification
 
@@ -118,6 +119,5 @@ After editing, verify the document against the implementation and run the narrow
 
 1. Check headings, rule IDs, option names, defaults, links, code-fence languages, and English/Chinese section parity.
 2. Confirm every important example maps to a valid/invalid or fixer test or fixture.
-3. Run `pnpm lint`, `pnpm test`, and `pnpm typecheck`; run `pnpm test:cov` when parser or fixer behavior is involved.
 
 Before finishing, ensure the docs do not claim unsupported options, missing ignored contexts, unsafe fixes, or behavior belonging to another rule.

@@ -296,7 +296,7 @@ If the Markdown processor does not interpret an HTML comment as an ESLint direct
 
 ## 9. English/Chinese Pairing
 
-The examples and their ordering should remain the same in both language files; translate only surrounding prose.
+Keep the section order and behavior coverage aligned between the two language files, but write each document's prose and examples according to its own language conventions. Do not copy a Chinese example into the English document merely to make the code blocks identical.
 
 English:
 
@@ -304,7 +304,7 @@ English:
 ## Valid
 
 ```md
-在 watch 模式下
+Run tests in watch mode.
 ```
 ````
 
@@ -314,7 +314,7 @@ Chinese:
 ## 正确示例
 
 ```md
-在 watch 模式下
+在 watch 模式下运行测试。
 ```
 ````
 
