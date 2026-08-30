@@ -1,11 +1,64 @@
 ---
 name: create-pr-description
-description: Create or revise GitHub pull request descriptions from the actual change, explaining its purpose, impact, and validation. Use when drafting a PR body; do not use for commit messages or release notes.
+description: Draft bilingual GitHub pull request titles and descriptions from the branch diff, check whether the title matches the body, and create or update the PR in English after confirmation. Use when submitting or maintaining a PR; do not use for commit messages or release notes.
 ---
 
-# Create PR Description
+# Create or Update PR Description
 
-Write a clear, reviewable PR description from the repository's diff, tests, and project guidance. Help reviewers understand why the change exists, what behavior or structure changes, what remains compatible, and how the change was validated.
+Write a clear, reviewable PR title and description from the repository's diff, tests, and project guidance. Help reviewers understand why the change exists, what behavior or structure changes, what remains compatible, and how the change was validated.
+
+## Workflow
+
+1. Read the matching project profile, PR template, and repository guidance to determine the required language and structure.
+2. Check whether the current branch already has a PR and read its relevant metadata:
+
+   ```bash
+   gh pr view --json number,url,title,body,baseRefName,headRefName,state
+   ```
+
+3. Inspect the commits and diff against the PR's base branch. Replace `<base>` with the actual base branch:
+
+   ```bash
+   git log --oneline <base>..HEAD
+   git diff <base>...HEAD --stat
+   git diff <base>...HEAD
+   ```
+
+   For an existing PR, the files and complete diff recorded by GitHub can also be inspected directly:
+
+   ```bash
+   gh pr diff --name-only
+   gh pr diff
+   ```
+
+4. Read the key diff and related tests closely to identify the PR's dominant story. Before claiming a test or build result, run the corresponding command.
+5. Check the title against the diff and the body's dominant story. For an existing PR, decide whether the current title accurately summarizes the change's purpose and scope. If it diverges materially, provide a suggested title and a short reason; otherwise state that no title change is needed. For a new PR, draft a title that matches the body.
+6. Present the title assessment, Chinese title and body, and English title and body together for confirmation. Chinese is for confirming meaning; English is the final submission version. Keep both versions aligned when applying feedback, and do not create or update the PR before confirmation.
+7. After confirmation, write only the English body to a temporary Markdown file, then follow exactly one path below. Use `--body-file` to avoid shell escaping or formatting damage in multiline Markdown.
+
+### PR Does Not Exist
+
+Create the PR with the confirmed English title and body:
+
+```bash
+gh pr create --base <base> --head <head> --title "<title>" --body-file <body-file>
+```
+
+### PR Already Exists
+
+Use the PR number returned by `gh pr view` to update the confirmed English body. When the title does not need to change:
+
+```bash
+gh pr edit <number> --body-file <body-file>
+```
+
+When a title change is confirmed, update the English title and body together:
+
+```bash
+gh pr edit <number> --title "<title>" --body-file <body-file>
+```
+
+After the operation, inspect the final result with `gh pr view <number>` and return the PR link to the user.
 
 ## Writing Method
 
@@ -32,7 +85,7 @@ Use only the sections that add useful context. Add examples, before/after output
 - Use exact names from the codebase for APIs, configuration keys, error messages, and components when they help reviewers locate or verify the change.
 - Describe meaningful boundaries and tradeoffs, including supported and unsupported cases, compatibility, migration, performance, security, or operational effects when applicable.
 - Do not claim tests, benchmarks, compatibility, or user impact that the evidence does not support.
-- Match the project's established language and tone. If no convention is discoverable, use clear English unless the user specifies another language.
+- Present both Chinese and English drafts during review. Always submit the PR title and body to GitHub in English, following the project's established tone.
 - Prefer short paragraphs and focused bullets. Explain each concept once.
 - Do not force a fixed heading order or template. Adapt the structure to the change and preserve repository-required headings.
 - Prefer a brief summary over an empty body. Leave the body empty only when explicitly requested or clearly allowed by repository convention for a self-explanatory change.
