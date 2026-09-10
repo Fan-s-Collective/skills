@@ -28,7 +28,7 @@ Write commit messages from actual repository changes. Prefer concise, intention-
 <type>(<scope>): <subject>
 ```
 
-4. Add a body only when it clarifies intent, impact, compatibility, migration, or mixed change types.
+4. Add a body only when the header cannot summarize the important changes clearly.
 
 ## Type Selection
 
@@ -62,13 +62,14 @@ If no meaningful scope is required by the repository's convention, omit it only 
 
 ## Subject And Body
 
-Write the subject as the core intent of the change. Keep it short, concrete, and action-oriented. Avoid vague subjects such as `update`, `fix bug`, or `optimize code`.
+Write the subject as the core intent of the change. Prefer the shortest wording that still makes the intent clear. Do not pack implementation details, secondary changes, or a full change summary into the subject. Keep it concrete and action-oriented, and avoid vague subjects such as `update`, `fix bug`, or `optimize code`.
 
 Match the output language to the repository's recent commit history. Use the dominant language when it is clear. If the recent history is inconsistent or mixed, or if there is no commit history or another inspection failure, write the commit message in English by default.
 
 Write the body when useful:
 
-- Describe intent, impact, and necessary background.
+- Prefer an unordered list and use each bullet to summarize one modification.
+- Keep bullets concise and limited to the important changes; omit implementation walkthroughs and file-by-file details.
 - Avoid restating each changed file.
 - If all bullets are the same change type, do not repeat the type in every bullet.
 - If the commit mixes change types, prefix body bullets with `type:`.

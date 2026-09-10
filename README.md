@@ -80,7 +80,9 @@ The skill instructs the agent to:
 - use `git diff` for unstaged changes when needed
 - read local commit convention files such as `CONTRIBUTING.md` or `COMMIT_CONVENTION.md`
 - choose a Conventional Commits type and repository-specific scope
-- add a body only when it clarifies intent, impact, compatibility, or mixed change types
+- keep the subject brief and focused on the core intent
+- add a body only when the header cannot summarize the important changes clearly
+- format the body as concise unordered-list items that summarize the modifications
 
 ## Output Format
 
@@ -93,14 +95,14 @@ The generated header follows Conventional Commits:
 Examples:
 
 ```text
-docs(readme): document git commit skill usage
+docs(readme): document git commit skill
 ```
 
 ```text
 chore: align package metadata for skill publishing
 ```
 
-For mixed or higher-impact changes, the skill may include a body:
+When important changes need more detail, the skill may include a concise unordered-list body:
 
 ```text
 refactor: align release workflow
