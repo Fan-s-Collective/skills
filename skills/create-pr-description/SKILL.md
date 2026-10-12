@@ -89,6 +89,7 @@ Do not add a section merely because it appears in the outline. If a change has n
 - Do not claim tests, benchmarks, compatibility, or user impact that the evidence does not support.
 - Present both Chinese and English drafts during review. Always submit the PR title and body to GitHub in English, following the project's established tone.
 - Prefer short paragraphs and focused bullets. Explain each concept once.
+- Do not insert manual line breaks within a sentence. Keep each sentence on one line, and add line breaks only between sentences, paragraphs, list items, or Markdown blocks.
 - Do not force a fixed heading order or template. Adapt the structure to the change and preserve repository-required headings.
 - Prefer a brief summary over an empty body. Leave the body empty only when explicitly requested or clearly allowed by repository convention for a self-explanatory change.
 - Keep documentation-only PRs simple and conversational when appropriate; reserve detailed problem, implementation, impact, and validation sections for changes that need them.
