@@ -7,6 +7,11 @@ description: 根据分支 diff 起草中英文 GitHub PR 标题与描述，检�
 
 根据仓库的 diff、测试和项目约定，编写清晰、便于评审的 PR 标题与描述。帮助评审者理解改动为何存在、行为或结构发生了什么变化、哪些内容保持兼容，以及如何完成验证。
 
+## 执行范围
+
+- 编写或提交 PR 描述时，不要运行仓库脚本或验证命令，例如 `typecheck`、`test`、`lint`、`dev`、`build`。可以读取源码和测试文件，并根据已有命令输出、CI 结果或用户提供的证据说明验证情况。没有执行证据时，省略结果或说明尚未运行。
+- 尽量避免临时文件。优先通过工具的结构化参数或标准输入传递 PR 正文；只有提交工具必须接收文件路径，且无法直接接收正文或标准输入时，才使用临时文件。
+
 ## 工作流程
 
 1. 优先检查当前仓库的 `.github/PULL_REQUEST_TEMPLATE.md`。如果该文件存在，必须先读取，并优先遵循其中的结构、必填项和说明；再读取匹配的项目 profile 与其他仓库说明作为补充，以确定语言和其余要求。如果该文件不存在，再根据项目 profile、其他 PR 模板和仓库说明确定结构。
@@ -31,17 +36,19 @@ description: 根据分支 diff 起草中英文 GitHub PR 标题与描述，检�
    gh pr diff
    ```
 
-4. 细读关键 diff 和相关测试，确定 PR 的主导叙事。需要声明测试或构建结果时，先实际运行对应命令。
+4. 细读关键 diff 和相关测试，确定 PR 的主导叙事。区分 diff 中可见的测试覆盖与已有证据支持的执行结果；读取测试文件不代表测试已经通过。
 5. 根据 diff 和正文的主导叙事检查标题。已有 PR 时，判断当前标题是否准确概括改动目的和范围；若偏离明显，给出建议标题和简短理由，否则明确说明无需修改。尚未创建 PR 时，直接拟定与正文一致的标题。
 6. 将标题评估、中文标题与正文、英文标题与正文一起输出供用户确认。中文用于确认语义，英文作为最终提交版本。根据反馈同步修改两个版本，未经确认不要执行创建或更新操作。
-7. 确认后仅将英文正文写入临时 Markdown 文件，再根据是否已有 PR 选择下面一条路径。使用 `--body-file`，避免多行 Markdown 在 shell 参数中发生转义或格式损坏。
+7. 确认后仅提交英文正文，再根据是否已有 PR 选择下面一条路径。使用 `gh` 时，通过 `--body-file -` 从标准输入读取多行 Markdown，无需创建临时文件。heredoc 的结束标记应加引号，且不能与正文中的任何一行相同，以保留 Markdown 原文并避免 shell 展开。标题应作为安全转义的参数传入。
 
 ### 尚未创建 PR
 
 使用确认后的英文标题和英文正文创建 PR：
 
 ```bash
-gh pr create --base <base> --head <head> --title "<title>" --body-file <body-file>
+gh pr create --base <base> --head <head> --title '<title>' --body-file - <<'PR_BODY'
+<Confirmed English body>
+PR_BODY
 ```
 
 ### 已创建 PR
@@ -49,13 +56,17 @@ gh pr create --base <base> --head <head> --title "<title>" --body-file <body-fil
 使用 `gh pr view` 返回的 PR 编号更新为确认后的英文正文。标题无需修改时：
 
 ```bash
-gh pr edit <number> --body-file <body-file>
+gh pr edit <number> --body-file - <<'PR_BODY'
+<Confirmed English body>
+PR_BODY
 ```
 
 确认修改标题时，一次性提交英文标题和正文：
 
 ```bash
-gh pr edit <number> --title "<title>" --body-file <body-file>
+gh pr edit <number> --title '<title>' --body-file - <<'PR_BODY'
+<Confirmed English body>
+PR_BODY
 ```
 
 操作完成后用 `gh pr view <number>` 检查最终结果，并向用户返回 PR 链接。
