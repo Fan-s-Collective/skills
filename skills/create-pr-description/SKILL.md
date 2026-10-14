@@ -14,7 +14,7 @@ Write a clear, reviewable PR title and description from the repository's diff, t
 
 ## Workflow
 
-1. Read the matching project profile, PR template, and repository guidance to determine the required language and structure.
+1. Check `.github/PULL_REQUEST_TEMPLATE.md` first. If it exists, read it and prioritize its structure, required fields, and instructions; then read the matching project profile and other repository guidance for language and remaining requirements. Otherwise, use the project profile, other PR templates, and repository guidance to determine the structure.
 2. Check whether the current branch already has a PR and read its relevant metadata:
 
    ```bash
@@ -88,9 +88,38 @@ Then organize the description around reviewer questions:
 4. **How is it implemented?** Group material implementation changes by responsibility rather than repeating every changed file.
 5. **What proves it?** Describe tests, checks, benchmarks, screenshots, or other validation and the cases they cover.
 
-Use only the sections that add useful context. Add examples, before/after output, links, or screenshots when they make a behavior easier to understand. Read a repository's PR template, contribution guide, and recent PRs when available; follow their required structure and language.
+Use only the sections that make review faster or more accurate; do not invent content to fill a heading. If `.github/PULL_REQUEST_TEMPLATE.md` exists, treat it as the primary template and preserve its required structure, fields, and instructions instead of replacing it with this skill's default shape. Use other PR templates, contribution guides, and recent PRs as supplementary references.
 
 Do not add a section merely because it appears in the outline. If a change has no meaningful tests or other validation, omit `Tests`. For documentation-only changes, prefer a short, lightweight summary of what was updated and why; do not apply the full structure unless the change has substantial user or compatibility impact.
+
+### Summary Issue References
+
+When the PR resolves a known issue, add a closing reference on a separate line at the end of `Summary`. For example:
+
+```md
+## Summary
+
+Surface upload size errors to callers and provide an actionable CLI message.
+
+closes #482
+```
+
+Replace the example number with the actual issue. Read the issue when needed to confirm that the PR resolves it; use `refs #N` for a related issue that should remain open. Omit the line when no issue is linked, and preserve a repository template's dedicated issue section when required.
+
+### Change Map
+
+When the diff spans several modules or moves responsibilities, use a Markdown table to make the before/after relationship easy to compare. Rows should represent modules or responsibility boundaries, not individual files. For example:
+
+```md
+## Change map
+
+| Module | Before | After | Description |
+| --- | --- | --- | --- |
+| `upload/client` | Swallowed non-2xx responses | Maps 413 to `PayloadTooLarge` | Callers can distinguish size errors from network failures |
+| `cli/upload` | Printed a generic failure | Prints the mapped error and a hint | Gives users an actionable message |
+```
+
+Derive every row from the actual diff. Use this instead of a repetitive `Changes` list when the table is clearer; keep a short list or omit the section for a small change. Do not add both sections with the same content or override repository-required headings.
 
 ## Style
 
@@ -107,12 +136,14 @@ Do not add a section merely because it appears in the outline. If a change has n
 
 ## Default Shape
 
-For a non-trivial change, adapt this outline as needed. `Summary` is required; every other section is optional and should be included only when it adds decision-relevant information. A documentation-only PR may contain only `Summary`.
+For a non-trivial change, adapt this outline as needed. `Summary` is required; every other section is optional and should be included only when it adds decision-relevant information. A documentation-only PR may contain only `Summary`. Use the `Change map` table above instead of `Changes` when a module comparison is clearer.
 
 ```md
 ## Summary <!-- required -->
 
 <One concise paragraph describing the outcome and motivation.>
+
+<!-- Add closes #N here only when this PR resolves a known issue. -->
 
 ## Problem <!-- optional: use when prior limitations or context matter -->
 
