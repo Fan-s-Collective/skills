@@ -1,0 +1,4 @@
+interface:
+  display_name: PRD Writer
+  short_description: 'Draft, expand, and refine executable PRDs'
+  default_prompt: 'Use $prd-writer to turn scattered notes, incomplete drafts, or abstract feature ideas into an executable PRD.'
