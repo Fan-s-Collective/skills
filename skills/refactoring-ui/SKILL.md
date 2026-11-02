@@ -16,6 +16,13 @@ Chinese edition: [SKILL.zh-CN.md](SKILL.zh-CN.md). Both editions contain the sam
 - [ ] **Required — Fix structure first.** Check grouping, content width, hierarchy, and action priority in grayscale. Then refine type, color, images, and surface treatments. For a narrow request, apply only relevant rules rather than redesigning the whole product.
 - [ ] **Required — Verify the result.** Inspect available rendered output at a narrow and a wide viewport for responsive changes. Check realistic long content and relevant empty, error, selected, and focus states. Run relevant existing checks when code changes warrant them. State which checks were performed and which remain unverified.
 
+## Icon Usage
+
+- **Follow project conventions first.** Inspect and follow any documented icon usage, components, sources, and styling rules. Use the project's specified icon library rather than introducing another source.
+- **Do not use emoji in the UI.** Do not substitute emoji for icons or use them as interface decoration.
+- **Default to Iconify when no icon library is specified.** Select icons from Iconify's icon collections and keep a consistent visual style, preferably within one collection.
+- **Do not draw custom SVG icons except as a last resort.** Reuse existing project icons or suitable library icons. Only draw an SVG when no suitable existing icon can meet the requirement within project conventions; explain why it was necessary. Rendering library-provided SVG assets does not count as drawing custom icons.
+
 ## 20 Principles
 
 Keep the IDs stable when referencing findings. Choose the rules that address observed problems; do not force every rule into every screen.
@@ -87,6 +94,7 @@ Before delivery, check the relevant items:
 - [ ] Content width, wrapping, and spacing work in the viewports actually inspected.
 - [ ] Status meaning has a visible cue beyond color; measured text contrast meets the applicable target.
 - [ ] Images and icons remain appropriate at their rendered sizes and crops.
+- [ ] Icons follow project conventions, use Iconify when no library is specified, contain no emoji, and include custom SVG drawings only when necessary and explained.
 - [ ] Empty and other relevant states explain what happened and what the user can do next.
 - [ ] Findings and validation claims are supported by the supplied artifacts or checks actually performed.
 
