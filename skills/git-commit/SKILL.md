@@ -56,7 +56,6 @@ Use this priority:
 1. Use scopes explicitly defined by the repository's own commit convention.
 2. Use a stable workspace/package/app/module name from changed paths, such as `api`, `web`, `cli`, `core`, `ui`, `docs`, or the package name.
 3. Use a more precise long-lived submodule name only when the change is clearly concentrated there and the name is reusable.
-4. Use `repo` for repository-level changes, cross-cutting changes, or changes that cannot be reduced to one module.
 
 If no meaningful scope is required by the repository's convention, omit it only when the local style allows scope-less headers.
 
