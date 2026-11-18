@@ -5,7 +5,7 @@ description: Draft bilingual GitHub pull request titles and descriptions from th
 
 # Create or Update PR Description
 
-Write a clear, reviewable PR title and description from the repository's diff, tests, and project guidance. Help reviewers understand why the change exists, what behavior or structure changes, what remains compatible, and how the change was validated.
+Write a clear, reviewable PR title and description from the repository's diff, tests, and project guidance. Help reviewers understand why the change exists, what behavior or structure changes, and how the change was validated.
 
 ## Execution Scope
 
@@ -73,6 +73,8 @@ After the operation, inspect the final result with `gh pr view <number>` and ret
 
 ## Writing Method
 
+Focus on actual changes. Omit statements about untouched areas, unchanged behavior, and work not performed, such as “no API changes,” “UI remains unchanged,” or “no database migration.” Include them only when explicitly requested by the user or repository template, or when they resolve a concrete ambiguity or risk raised by this diff. Support any such statement with evidence; absence from the diff alone does not prove compatibility or unchanged behavior.
+
 Start by identifying the PR's dominant story:
 
 - For a new capability, explain the outcome, intended users, and important boundaries.
@@ -125,7 +127,7 @@ Derive every row from the actual diff. Use this instead of a repetitive `Changes
 
 - Lead with intent and impact, not a file-by-file diff summary.
 - Use exact names from the codebase for APIs, configuration keys, error messages, and components when they help reviewers locate or verify the change.
-- Describe meaningful boundaries and tradeoffs, including supported and unsupported cases, compatibility, migration, performance, security, or operational effects when applicable.
+- Describe boundaries and tradeoffs only when they affect review of the actual change, such as compatibility, migration, performance, security, or operational effects. Omit generic assurances and unrelated scope exclusions.
 - Do not claim tests, benchmarks, compatibility, or user impact that the evidence does not support.
 - Present both Chinese and English drafts during review. Always submit the PR title and body to GitHub in English, following the project's established tone.
 - Prefer short paragraphs and focused bullets. Explain each concept once.
