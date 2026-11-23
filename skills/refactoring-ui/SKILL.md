@@ -13,8 +13,9 @@ Chinese edition: [SKILL.zh-CN.md](SKILL.zh-CN.md). Both editions contain the sam
 
 - [ ] **Required — Establish context.** What is the screen's main task, who uses it, and what action matters most? Inspect the supplied screenshot, mockup, or relevant components and style tokens. Infer what is clear; ask only about missing context that would materially change the design.
 - [ ] **Required — Identify the task mode.** For a review, report findings and proposed changes. For an implementation request, make the authorized changes in the existing stack and reuse its components and tokens. For a new design, choose a coherent visual direction from the brief. A screenshot alone supports visual observations, not claims about code, keyboard behavior, or hidden states.
+- [ ] **Required — Set the target.** Base the work on the platform and viewport shown or specified for the task. Include responsive or cross-device design, recommendations, implementation, and verification only when the user explicitly requests that work.
 - [ ] **Required — Fix structure first.** Check grouping, content width, hierarchy, and action priority in grayscale. Then refine type, color, images, and surface treatments. For a narrow request, apply only relevant rules rather than redesigning the whole product.
-- [ ] **Required — Verify the result.** Inspect available rendered output at a narrow and a wide viewport for responsive changes. Check realistic long content and relevant empty, error, selected, and focus states. Run relevant existing checks when code changes warrant them. State which checks were performed and which remain unverified.
+- [ ] **Required — Verify the result.** Inspect available rendered output at the target viewport. When the user explicitly requests responsive or cross-device work, check the devices or viewport widths in scope. Check realistic long content and relevant empty, error, selected, and focus states. Run relevant existing checks when code changes warrant them. State which checks were performed and which remain unverified within the task scope.
 
 ## Icon Usage
 
@@ -51,7 +52,7 @@ Keep the IDs stable when referencing findings. Choose the rules that address obs
 
 9. **Make group spacing larger than internal spacing.** Keep a label closer to its input than to the previous field; keep a heading closer to its section than to the preceding section. Establish relationships with spacing before adding separators.
 
-10. **Adapt proportions across viewports.** Large headings and large gaps often need to shrink more than body text on a small screen. Tune type, spacing, and columns independently; avoid scaling the entire desktop interface by one ratio.
+10. **Adapt proportions across viewports when explicitly requested.** Large headings and large gaps often need to shrink more than body text on a small screen. Tune type, spacing, and columns independently; avoid scaling the entire desktop interface by one ratio.
 
 ### Typography
 
@@ -91,7 +92,7 @@ Before delivery, check the relevant items:
 
 - [ ] The main action is easy to find; supporting actions do not compete with it.
 - [ ] Groups remain clear in grayscale, with readable secondary text and meaningful labels.
-- [ ] Content width, wrapping, and spacing work in the viewports actually inspected.
+- [ ] Content width, wrapping, and spacing work in the viewports checked within the task scope.
 - [ ] Status meaning has a visible cue beyond color; measured text contrast meets the applicable target.
 - [ ] Images and icons remain appropriate at their rendered sizes and crops.
 - [ ] Icons follow project conventions, use Iconify when no library is specified, contain no emoji, and include custom SVG drawings only when necessary and explained.
@@ -103,7 +104,7 @@ Avoid cosmetic defaults applied without context: oversized headings, uniform ful
 ## Example Requests
 
 - “Review this dashboard screenshot. Prioritize the three changes that would make its hierarchy clearer.” → Report located findings with rule IDs and concrete fixes; flag behavior that cannot be assessed from the image.
-- “Polish this settings form using our existing components.” → Improve width, grouping, typography, and action priority in the current code; verify the rendered form at narrow and wide widths.
+- “Polish this settings form using our existing components.” → Improve width, grouping, typography, and action priority in the current code. Verify the rendered form at the target viewport.
 - “Design the contacts page before any contacts have been added.” → Provide a useful first-use state and primary action, with a distinct filtered-results state if filtering is in scope.
 
 ## Sources and Scope
