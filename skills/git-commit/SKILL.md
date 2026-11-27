@@ -9,6 +9,8 @@ description: Generate Conventional Commits-style git commit messages from reposi
 
 Write commit messages from actual repository changes. Prefer concise, intention-focused messages over file-by-file diff summaries. Treat `references/commit-convention.md` as the baseline style guide, then adapt scope and wording to the current repository.
 
+Use the configured system language for user-facing explanations, recommendations, and status updates. If the system language is unavailable, use the language of the current conversation.
+
 ## Workflow
 
 1. Inspect the change set first.
@@ -16,7 +18,7 @@ Write commit messages from actual repository changes. Prefer concise, intention-
    - Use `git diff` when no staged diff exists or when the user asks about unstaged changes.
    - Use `git status --short` to understand file scope.
    - If the repository contains a commit convention file, read it before writing the message. Check likely names such as `COMMIT_CONVENTION.md`, `CONTRIBUTING.md`, `.github/COMMIT_CONVENTION.md`, or `.github/CONTRIBUTING.md`.
-   - Inspect recent commit subjects with `git log --format=%s -n 20` to infer the repository's preferred output language. Follow the dominant language used in history. If recent commit subjects are mixed with no clear dominant language, or if there is no commit history or another error prevents inspection, default to English.
+   - Inspect recent commit subjects with `git log --format=%s -n 20` to infer the repository's preferred commit-message language. Follow the dominant language used in history. If recent commit subjects are mixed with no clear dominant language, or if there is no commit history or another error prevents inspection, default to English.
 
 2. Choose one commit intent.
    - If changes contain unrelated intents, recommend splitting commits.
@@ -63,7 +65,7 @@ If no meaningful scope is required by the repository's convention, omit it only 
 
 Write the subject as the core intent of the change. Prefer the shortest wording that still makes the intent clear. Do not pack implementation details, secondary changes, or a full change summary into the subject. Keep it concrete and action-oriented, and avoid vague subjects such as `update`, `fix bug`, or `optimize code`.
 
-Match the output language to the repository's recent commit history. Use the dominant language when it is clear. If the recent history is inconsistent or mixed, or if there is no commit history or another inspection failure, write the commit message in English by default.
+Match the commit-message language to the repository's recent commit history. Use the dominant language when it is clear. If the recent history is inconsistent or mixed, or if there is no commit history or another inspection failure, write the commit message in English by default.
 
 Write the body when useful:
 
