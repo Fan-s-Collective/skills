@@ -133,6 +133,16 @@ Ask the agent to inspect the current diff again, and check whether your reposito
 - [Conventional Commits](https://www.conventionalcommits.org/)
 - [Codex Skills Documentation](https://developers.openai.com/codex/skills)
 
+## Guidelines
+
+[`guidelines`](skills/guidelines/SKILL.md) is a set of behavioral guidelines for writing, reviewing, and refactoring code. This repository maintains a copy of the [upstream skill](https://github.com/multica-ai/andrej-karpathy-skills/blob/main/skills/karpathy-guidelines/SKILL.md), which declares the MIT license in its frontmatter.
+
+[简体中文](skills/guidelines/SKILL.zh-CN.md)
+
+```bash
+npx skills add Fan-s-Collective/skills --skill guidelines
+```
+
 ## License
 
 MIT
