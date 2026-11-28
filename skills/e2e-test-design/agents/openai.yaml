@@ -1,0 +1,4 @@
+interface:
+  display_name: "E2E Test Design"
+  short_description: "Design E2E case boundaries and test architecture"
+  default_prompt: '用 $e2e-test-design 从业务承诺拆分 E2E 用例，说明合并和拆分的依据、验收证据，以及工具与测试架构的职责。'
