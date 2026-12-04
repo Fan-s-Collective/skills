@@ -30,7 +30,7 @@ description: 当用户要求编写、补全、重构产品需求文档时使用�
 - `references/01-todo-workflow.md`：未完成文档的状态判断、同名 `.todo.md` 协作、处理中说明、并行处理、完成标记与删除规则。
 - `references/02-maturity-check.md`：判断信息是否只能整理、还是必须先补全需求。
 - `references/03-questioning-workflow.md`：多轮追问流程、优先级与追问方式。
-- `references/04-writing-rules.md`：PRD 写作约束，重点是页面展示字段、状态、规则和异常处理。
+- `references/04-writing-rules.md`：功能描述的分组与列表格式，以及页面展示字段、状态、规则和异常处理的写法。
 - `references/05-quality-check.md`：交付前检查项与输出策略。
 
 ## 并行协作约束
