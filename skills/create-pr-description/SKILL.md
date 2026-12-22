@@ -36,9 +36,9 @@ Write a clear, reviewable PR title and description from the repository's diff, t
    gh pr diff
    ```
 
-4. Read the key diff and related tests closely to identify the PR's dominant story. Distinguish test coverage visible in the diff from execution results supported by existing evidence; reading tests does not prove that they passed.
+4. Review the full diff and relevant tests before choosing the PR's main story. If the diff output is truncated, review the remaining changes by file. Note each distinct behavior change supported by the diff, including small changes nested in larger features or refactors. Distinguish test coverage visible in the diff from execution results supported by existing evidence.
 5. Check the title against the diff and the body's dominant story. For an existing PR, decide whether the current title accurately summarizes the change's purpose and scope. If it diverges materially, provide a suggested title and a short reason; otherwise state that no title change is needed. For a new PR, draft a title that matches the body.
-6. Present the title assessment, Chinese title and body, and English title and body together for confirmation. Chinese is for confirming meaning; English is the final submission version. Keep both versions aligned when applying feedback, and do not create or update the PR before confirmation.
+6. Check both drafts against the behavior changes found in the diff. Present the title assessment, Chinese title and body, and English title and body together for confirmation. Chinese is for confirming meaning; English is the final submission version. Keep both versions aligned when applying feedback, and do not create or update the PR before confirmation.
 7. After confirmation, submit only the English body, then follow exactly one path below. With `gh`, use `--body-file -` to read multiline Markdown from standard input without creating a temporary file. Use a quoted heredoc delimiter that does not occur on a line in the body to preserve literal Markdown without shell expansion. Pass the title as a safely quoted argument.
 
 ### PR Does Not Exist
@@ -75,12 +75,14 @@ After the operation, inspect the final result with `gh pr view <number>` and ret
 
 Focus on actual changes. Omit statements about untouched areas, unchanged behavior, and work not performed, such as “no API changes,” “UI remains unchanged,” or “no database migration.” Include them only when explicitly requested by the user or repository template, or when they resolve a concrete ambiguity or risk raised by this diff. Support any such statement with evidence; absence from the diff alone does not prove compatibility or unchanged behavior.
 
-Start by identifying the PR's dominant story:
+Lead with the PR's main story.
 
 - For a new capability, explain the outcome, intended users, and important boundaries.
 - For a bug fix, explain the previous limitation, its observable failure, and the corrected behavior.
 - For a refactor, explain the responsibility or maintainability goal and distinguish structural changes from behavioral changes.
 - For documentation, tooling, or dependency work, explain the workflow or maintenance impact.
+
+Make each distinct behavior change explicit in the body, even if the patch is small or the change is secondary. For example, name a changed default, shortcut, validation rule, error message, or edge-case behavior when it affects users or callers. Group related changes when each effect remains clear, and fold supporting implementation details into the explanation where they help review.
 
 Then organize the description around reviewer questions:
 
