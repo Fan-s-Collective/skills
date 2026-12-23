@@ -4,7 +4,7 @@ Use this profile only for `NoiseFan/eslint-plugin-md-style` (or a local checkout
 
 ## Voice and Structure
 
-- Write in concise, technical English.
+- Use concise, technical language. Follow the skill’s PR language rule.
 - For a new rule or behavior, prefer `## Summary`, then a focused `### Rule details` section, an example or before/after pair when useful, `### What changed`, and `### Tests`.
 - For a bug fix, add `### Problem` to explain the previous model and the observable failure before describing the implementation.
 - For an internal refactor, group changes by responsibility rather than listing every file. Use `## Summary` and, when useful, `## Changes`; add `## Behavioral Impact` only for material effects or a concrete compatibility concern raised by the diff. Mention unchanged public behavior only when it resolves that concern and evidence supports it.

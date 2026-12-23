@@ -1,6 +1,6 @@
 ---
 name: create-pr-description
-description: Draft bilingual GitHub pull request titles and descriptions from the branch diff, check whether the title matches the body, and create or update the PR in English after confirmation. Use when submitting or maintaining a PR; do not use for commit messages or release notes.
+description: Draft GitHub pull request titles and descriptions from the branch diff, check title and body alignment, and create or update PRs using recent commit language or the user’s system language for new projects. Use when submitting or maintaining a PR; do not use for commit messages or release notes.
 ---
 
 # Create or Update PR Description
@@ -12,9 +12,20 @@ Write a clear, reviewable PR title and description from the repository's diff, t
 - Do not run repository scripts or validation commands such as `typecheck`, `test`, `lint`, `dev`, or `build` as part of preparing or submitting a PR description. Read source files and tests, and use existing command output, CI results, or user-provided evidence for validation claims. If no execution evidence is available, omit the result or state that it has not been run.
 - Avoid temporary files. Prefer structured tool arguments or standard input for the PR body; use a temporary file only when the available submission tool requires a file path and cannot accept the body directly or through standard input.
 
+## PR Language
+
+Run `git log -3 --format=%s` in the target repository. Use the full PR commit range only to understand the changes. Judge each description by its prose, ignoring prefixes such as `feat(api):`, identifiers, PR numbers, and generic setup messages like `Initial commit`. Use the majority language among the identifiable subjects. Break ties with the most recent identifiable subject.
+
+For a new project with no commits or only generic setup messages, use the current user's preferred OS display language. Use the same fallback if history is unreadable or inconclusive. If the display language is unavailable, use the conversation language. A shell locale such as `C` or `C.UTF-8` does not indicate an English preference.
+
+- **Chinese** — Write only the Chinese title and body. If asked to create or update the PR, submit directly without a translation or an extra confirmation.
+- **English** — Present the title assessment and matching Chinese and English titles and bodies for comparison. Keep both drafts aligned through revisions. Wait for confirmation before submitting only the English version.
+
+For draft or review requests, stop before publishing. Translate default section headings with the prose, preserving headings required by the repository template.
+
 ## Workflow
 
-1. Check `.github/PULL_REQUEST_TEMPLATE.md` first. If it exists, read it and prioritize its structure, required fields, and instructions; then read the matching project profile and other repository guidance for language and remaining requirements. Otherwise, use the project profile, other PR templates, and repository guidance to determine the structure.
+1. Check `.github/PULL_REQUEST_TEMPLATE.md` first. If it exists, read it and prioritize its structure, required fields, and instructions; then read the matching project profile and other repository guidance for remaining requirements. Otherwise, use the project profile, other PR templates, and repository guidance to determine the structure.
 2. Check whether the current branch already has a PR and read its relevant metadata:
 
    ```bash
@@ -37,35 +48,35 @@ Write a clear, reviewable PR title and description from the repository's diff, t
    ```
 
 4. Review the full diff and relevant tests before choosing the PR's main story. If the diff output is truncated, review the remaining changes by file. Note each distinct behavior change supported by the diff, including small changes nested in larger features or refactors. Distinguish test coverage visible in the diff from execution results supported by existing evidence.
-5. Check the title against the diff and the body's dominant story. For an existing PR, decide whether the current title accurately summarizes the change's purpose and scope. If it diverges materially, provide a suggested title and a short reason; otherwise state that no title change is needed. For a new PR, draft a title that matches the body.
-6. Check both drafts against the behavior changes found in the diff. Present the title assessment, Chinese title and body, and English title and body together for confirmation. Chinese is for confirming meaning; English is the final submission version. Keep both versions aligned when applying feedback, and do not create or update the PR before confirmation.
-7. After confirmation, submit only the English body, then follow exactly one path below. With `gh`, use `--body-file -` to read multiline Markdown from standard input without creating a temporary file. Use a quoted heredoc delimiter that does not occur on a line in the body to preserve literal Markdown without shell expansion. Pass the title as a safely quoted argument.
+5. Check the title against the diff and the body's dominant story. For an existing PR, check the current title against the selected language and the change's purpose and scope. If the language differs or the title is materially inaccurate, provide a suggested title and a short reason; otherwise state that no title change is needed. For a new PR, draft a title that matches the body.
+6. Check each draft against the behavior changes found in the diff. Follow the PR language rule above for review and submission.
+7. When submitting, choose one path below. With `gh`, use `--body-file -` to read multiline Markdown from standard input without creating a temporary file. Use a quoted heredoc delimiter that does not occur on a line in the body to preserve literal Markdown without shell expansion. Pass the title as a safely quoted argument.
 
 ### PR Does Not Exist
 
-Create the PR with the confirmed English title and body:
+Create the PR with the selected title and body:
 
 ```bash
 gh pr create --base <base> --head <head> --title '<title>' --body-file - <<'PR_BODY'
-<Confirmed English body>
+<PR body>
 PR_BODY
 ```
 
 ### PR Already Exists
 
-Use the PR number returned by `gh pr view` to update the confirmed English body. When the title does not need to change:
+Use the PR number returned by `gh pr view` to update the body. When the title does not need to change:
 
 ```bash
 gh pr edit <number> --body-file - <<'PR_BODY'
-<Confirmed English body>
+<PR body>
 PR_BODY
 ```
 
-When a title change is confirmed, update the English title and body together:
+When the title needs to change, update the title and body together:
 
 ```bash
 gh pr edit <number> --title '<title>' --body-file - <<'PR_BODY'
-<Confirmed English body>
+<PR body>
 PR_BODY
 ```
 
@@ -131,7 +142,6 @@ Derive every row from the actual diff. Use this instead of a repetitive `Changes
 - Use exact names from the codebase for APIs, configuration keys, error messages, and components when they help reviewers locate or verify the change.
 - Describe boundaries and tradeoffs only when they affect review of the actual change, such as compatibility, migration, performance, security, or operational effects. Omit generic assurances and unrelated scope exclusions.
 - Do not claim tests, benchmarks, compatibility, or user impact that the evidence does not support.
-- Present both Chinese and English drafts during review. Always submit the PR title and body to GitHub in English, following the project's established tone.
 - Prefer short paragraphs and focused bullets. Explain each concept once.
 - Do not insert manual line breaks within a sentence. Keep each sentence on one line, and add line breaks only between sentences, paragraphs, list items, or Markdown blocks.
 - Do not force a fixed heading order or template. Adapt the structure to the change and preserve repository-required headings.
