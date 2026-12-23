@@ -14,7 +14,7 @@ Use this skill for rule reference documentation in `docs/rules/en` and `docs/rul
 Read the implementation and tests before writing claims. Inspect, as relevant:
 
 - `src/rules/<rule-name>/index.ts` for `meta.docs.description`, schema, `defaultOptions`, messages, and `meta.fixable`.
-- Rule-specific tests and `tests/fixtures/input` / `tests/fixtures/output` for valid, invalid, and fixed behavior.
+- Rule-specific tests and `tests/fixtures/input`/`tests/fixtures/output` for valid, invalid, and fixed behavior.
 - Parser and utility code only when the rule's ignored contexts or syntax boundaries cannot be understood from the rule entrypoint and tests.
 
 Do not document options, fixes, or exclusions that are not implemented and tested. When implementation, tests, and existing docs disagree, treat implementation and tests as the facts to resolve, then update the docs and tests together when needed.
