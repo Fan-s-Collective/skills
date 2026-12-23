@@ -7,7 +7,7 @@ description: Generate Conventional Commits-style git commit messages from reposi
 
 ## Overview
 
-Write commit messages from actual repository changes. Prefer concise, intention-focused messages over file-by-file diff summaries. Treat `references/commit-convention.md` as the baseline style guide, then adapt scope and wording to the current repository.
+Write commit messages from actual repository changes. Prefer concise, intention-focused messages over file-by-file diff summaries. Use `references/commit-convention.md` as the baseline style guide when available, then adapt scope and wording to the current repository.
 
 Use the configured system language for user-facing explanations, recommendations, and status updates. If the system language is unavailable, use the language of the current conversation.
 
@@ -103,4 +103,4 @@ refactor: 调整发布流程
 
 ## Reference
 
-Read `references/commit-convention.md` for the baseline Conventional Commits rules and examples. Override its scope examples with the current repository's structure.
+Read `references/commit-convention.md` at most once per session and reuse its contents for subsequent requests. If the file does not exist, skip it for the rest of the session without retrying or searching for another copy. Continue using the rules in this skill and the repository's conventions. Override the reference's scope examples with the current repository's structure.
