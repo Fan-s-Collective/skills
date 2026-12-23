@@ -1,6 +1,6 @@
 ---
 name: create-pr-description
-description: 根据分支 diff 起草 GitHub PR 标题与描述，检查标题是否符合正文，并按近期提交的语言创建或更新 PR。新项目沿用用户的系统语言。适用于提交和维护 PR；不适用于提交信息或发布说明。
+description: 根据分支 diff 和已有验证证据起草、评审 GitHub PR 标题与描述，检查标题和正文是否准确反映实际改动。适用于准备、创建或更新 PR。不适用于提交信息或发布说明。
 ---
 
 # 创建或更新 PR 描述

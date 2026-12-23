@@ -1,6 +1,6 @@
 ---
 name: create-pr-description
-description: Draft GitHub pull request titles and descriptions from the branch diff, check title and body alignment, and create or update PRs using recent commit language or the user’s system language for new projects. Use when submitting or maintaining a PR; do not use for commit messages or release notes.
+description: Draft and review GitHub pull request titles and descriptions using the branch diff and available validation evidence. Use when preparing, creating, or updating a PR, including checking that the title and body accurately reflect the changes. Do not use for commit messages or release notes.
 ---
 
 # Create or Update PR Description
