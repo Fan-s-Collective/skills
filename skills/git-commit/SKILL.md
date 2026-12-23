@@ -18,7 +18,7 @@ Use the configured system language for user-facing explanations, recommendations
    - Use `git diff` when no staged diff exists or when the user asks about unstaged changes.
    - Use `git status --short` to understand file scope.
    - If the repository contains a commit convention file, read it before writing the message. Check likely names such as `COMMIT_CONVENTION.md`, `CONTRIBUTING.md`, `.github/COMMIT_CONVENTION.md`, or `.github/CONTRIBUTING.md`.
-   - Inspect recent commit subjects with `git log --format=%s -n 20` to infer the repository's preferred commit-message language. Follow the dominant language used in history. If recent commit subjects are mixed with no clear dominant language, or if there is no commit history or another error prevents inspection, default to English.
+   - Choose the message language using the rule below.
 
 2. Choose one commit intent.
    - If changes contain unrelated intents, recommend splitting commits.
@@ -31,6 +31,17 @@ Use the configured system language for user-facing explanations, recommendations
 ```
 
 4. Add a body only when the header cannot summarize the important changes clearly.
+
+## Message Language
+
+Run `git log -3 --format=%s` in the target repository. Judge each description by its prose, ignoring prefixes such as `feat(api):`, identifiers, PR numbers, and generic setup messages like `Initial commit`. Use the majority language among the identifiable subjects. Break ties with the most recent identifiable subject.
+
+For a new project with no commits or only generic setup messages, use the current user's preferred OS display language. Use the same fallback if history is unreadable or inconclusive. If the display language is unavailable, use the conversation language. A shell locale such as `C` or `C.UTF-8` does not indicate an English preference.
+
+- **Chinese** — Write the subject and any body in Chinese. If asked to commit, commit directly without a translation or an extra confirmation.
+- **English** — Show separate Chinese and English versions of the full message for comparison. If asked to commit, wait for confirmation and commit only the English version.
+
+Keep the same type and scope in both versions. A request to draft or review a message alone does not authorize a commit.
 
 ## Type Selection
 
@@ -65,8 +76,6 @@ If no meaningful scope is required by the repository's convention, omit it only 
 
 Write the subject as the core intent of the change. Prefer the shortest wording that still makes the intent clear. Do not pack implementation details, secondary changes, or a full change summary into the subject. Keep it concrete and action-oriented, and avoid vague subjects such as `update`, `fix bug`, or `optimize code`.
 
-Match the commit-message language to the repository's recent commit history. Use the dominant language when it is clear. If the recent history is inconsistent or mixed, or if there is no commit history or another inspection failure, write the commit message in English by default.
-
 Write the body when useful:
 
 - Prefer an unordered list and use each bullet to summarize one modification.
@@ -78,14 +87,14 @@ Write the body when useful:
 Examples:
 
 ```text
-feat(auth): add session refresh flow
+feat(auth): 新增会话刷新流程
 
 - 增加会话刷新入口，减少登录态过期后的重复认证
 - 补齐旧 token 兼容逻辑，避免升级后状态丢失
 ```
 
 ```text
-refactor: align release workflow
+refactor: 调整发布流程
 
 - refactor: 收敛构建与发布脚本的职责边界
 - fix: 修正缺少版本号时的默认值异常
