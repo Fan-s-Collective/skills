@@ -1,3 +1,3 @@
 interface:
-  display_name: "Create PR Description"
-  short_description: "Draft review-oriented GitHub PR descriptions"
+  display_name: Create PR Description
+  short_description: Draft review-oriented GitHub PR descriptions

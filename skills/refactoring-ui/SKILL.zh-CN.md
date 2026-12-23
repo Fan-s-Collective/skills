@@ -109,6 +109,6 @@ description: 运用 20 条实用的 Refactoring UI 原则设计、审查和改�
 
 ## 来源与范围
 
-以独立措辞整理自龙海的[《人人都是 UI 设计师》](https://x.com/longhaiqwe123/status/2106216781174251724)。文章介绍了源于 Adam Wathan 与 Steve Schoger 所著《Refactoring UI》的 20 条原则。本 skill 总结的是这篇文章，不是整本书，也不复刻原文对比图片。工作流程、验证步骤和场景限定是面向 agent 使用的改编，不是原文引用，也不代表官方关联。
+以独立措辞整理自龙海的 [《人人都是 UI 设计师》](https://x.com/longhaiqwe123/status/2106216781174251724)。文章介绍了源于 Adam Wathan 与 Steve Schoger 所著《Refactoring UI》的 20 条原则。本 skill 总结的是这篇文章，不是整本书，也不复刻原文对比图片。工作流程、验证步骤和场景限定是面向 agent 使用的改编，不是原文引用，也不代表官方关联。
 
-规则 14–15 的无障碍检查参考 W3C 的[最低对比度说明](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)与[颜色使用说明](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)。这些检查仅覆盖部分无障碍要求，不能据此宣称完整符合 WCAG。
+规则 14–15 的无障碍检查参考 W3C 的 [最低对比度说明](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) 与 [颜色使用说明](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)。这些检查仅覆盖部分无障碍要求，不能据此宣称完整符合 WCAG。
