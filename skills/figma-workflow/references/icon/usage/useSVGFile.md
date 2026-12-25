@@ -12,6 +12,8 @@
 
 读取 [Figma 导出脚本](../../../scripts/export-figma-icons.js)，在末尾追加调用。参数使用已确认的文件 key、源图标节点 ID 和目标 SVG 文件名。以下为调用格式，其中各值均取自当前任务。
 
+<!-- eslint-skip -->
+
 ```js
 return await exportIcons({
   fileKey,
