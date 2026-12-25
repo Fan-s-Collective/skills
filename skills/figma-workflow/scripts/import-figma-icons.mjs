@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import process from 'node:process'
 import { parseArgs } from 'node:util'
 
 const paints = [
@@ -11,12 +12,14 @@ const paints = [
   'flood-color',
   'lighting-color',
 ]
-const stylePaint = new RegExp(`((?:^|;)\\s*(?:${paints.join('|')})\\s*:\\s*)([^;]+)`, 'gi')
+const stylePaint = new RegExp(`((?:^|;)\\s*(?:${paints.join('|')})\\s*:)([^;]+)`, 'gi')
 const inheritedPaints = /^(?:none|transparent|currentcolor|inherit|initial|unset|revert(?:-layer)?|context-(?:fill|stroke))$/i
 
 function validateFilename(filename) {
-  if (typeof filename !== 'string' || !/^[^/\\:*?"<>|\x00-\x1F]+\.svg$/i.test(filename))
+  if (typeof filename !== 'string' || !/^[^/\\:*?"<>|]+\.svg$/i.test(filename)
+    || [...filename].some(character => character.charCodeAt(0) < 0x20)) {
     throw new Error('请提供合法的 SVG 文件名')
+  }
 }
 
 function blackPaint(value) {
@@ -24,11 +27,11 @@ function blackPaint(value) {
   if (inheritedPaints.test(paint))
     return value
 
-  const important = paint.match(/^(.+?)(\s*!important)$/i)
+  const important = paint.match(/^(.*?\S)(\s*!important)$/i)
   if (important)
     return blackPaint(important[1]) + important[2]
 
-  const reference = paint.match(/^(url\(#[^)]+\))(?:\s+(.+))?$/i)
+  const reference = paint.match(/^(url\(#[^)]+\))(?:\s+(\S.*))?$/i)
   if (reference) {
     return reference[1] + (reference[2]
       ? ` ${blackPaint(reference[2])}`
@@ -57,11 +60,11 @@ function blackPaint(value) {
 
 function prepareSvg(svg, template) {
   // Match whole tags, including quoted attributes, without reserializing SVG paths.
-  const markup = /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<(\/?)([A-Za-z_][\w:.-]*)((?:[^<>"']|"[^"]*"|'[^']*')*)>/g
+  const markup = /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<(\/?)([A-Za-z_][\w:.-]*)([\s/](?:[^<>"']|"[^"]*"|'[^']*')*)?>/g
   const elements = []
   let svgRoot = false
   let cursor = 0
-  const result = svg.replace(markup, (tag, closing, name, attributes, offset) => {
+  const result = svg.replace(markup, (tag, closing, name, attributes = '', offset) => {
     const text = svg.slice(cursor, offset)
     if (text.includes('<') || (!elements.length && text.trim()))
       throw new Error('导出内容包含无效的 SVG 标记')
@@ -88,12 +91,19 @@ function prepareSvg(svg, template) {
       throw new Error(`SVG 含 <${name}>，请在 Figma 应用图层颜色或转为路径后重新导出`)
 
     return tag.replace(/(\s+)([\w:.-]+)(\s*=\s*)(["'])([\s\S]*?)\4/g, (attribute, space, key, equals, quote, value) => {
-      if (key === 'style')
-        value = value.replace(stylePaint, (_, prefix, paint) => prefix + blackPaint(paint))
-      else if (paints.includes(key))
+      if (key === 'style') {
+        value = value.replace(stylePaint, (_, prefix, paint) => {
+          const color = paint.trimStart()
+          const whitespace = paint.slice(0, paint.length - color.length)
+          return prefix + whitespace + blackPaint(color)
+        })
+      }
+      else if (paints.includes(key)) {
         value = blackPaint(value)
-      else
+      }
+      else {
         return attribute
+      }
       return space + key + equals + quote + value + quote
     })
   })
