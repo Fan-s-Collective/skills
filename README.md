@@ -1,129 +1,67 @@
-# git-commit-skill
+# Noise Fan's Skills
 
-An agent skill for generating Conventional Commits-style git commit messages from real repository changes.
+A collection of reusable workflows for coding agents such as Codex and Claude Code. Use these skills to write product requirements, work with Figma, plan and implement end-to-end tests, and document code changes for reviewers.
 
-It helps coding agents inspect staged or unstaged diffs, infer the right commit intent, and produce a concise commit message grounded in the current repository instead of generic templates.
+Each skill starts with a `SKILL.md` that tells the agent when to use it, what context to inspect, and what to deliver.
 
-## Install & Upgrade
+> [!TIP]
+> These skills reflect my personal habits and how I think about workflows. Use the parts that fit the way you work and adapt them to your project's conventions.
 
-Install with the Skills CLI:
+## Skills
 
-```bash
-npx skills add Fan-s-Collective/skills
-```
-
-Install only this skill explicitly:
-
-```bash
-npx skills add Fan-s-Collective/skills --skill git-commit
-```
-
-Install globally so it is available across projects:
-
-```bash
-npx skills add Fan-s-Collective/skills --skill git-commit --global
-```
-
-### Source Formats
-
-```bash
-# GitHub shorthand
-npx skills add Fan-s-Collective/skills
-
-# Full GitHub URL
-npx skills add https://github.com/Fan-s-Collective/skills
-
-# Direct path to the skill
-npx skills add https://github.com/Fan-s-Collective/skills/tree/main/skills/git-commit
-
-# Any git URL
-npx skills add git@github.com:Fan-s-Collective/skills.git
-
-# Local checkout
-npx skills add ./skills
-```
-
-### Options
-
-| Option | Description |
+| Skill | Use it to |
 | --- | --- |
-| `-g, --global` | Install to the user skill directory instead of the current project |
-| `-a, --agent <agents...>` | Install for specific agents, such as `codex`, `claude-code`, `cursor`, or `opencode` |
-| `-s, --skill <skills...>` | Install specific skills by name, or use `'*'` for all skills |
-| `-l, --list` | List available skills without installing |
-| `--copy` | Copy files instead of symlinking them |
-| `-y, --yes` | Skip confirmation prompts |
-| `--all` | Install all skills to all agents without prompts |
+| [`prd-writer`](skills/prd-writer/SKILL.md) | Turn a product idea into a PRD that covers user flows, states, data requirements, and acceptance cases. |
+| [`figma-workflow`](skills/figma-workflow/SKILL.md) | Set up a Figma project, work with layouts and components, manage color variables, check contrast, and bring SVG icons into code. |
+| [`refactoring-ui`](skills/refactoring-ui/SKILL.md) | Review or improve the visual hierarchy, spacing, typography, color, and imagery of an interface. |
+| [`e2e-test-design`](skills/e2e-test-design/SKILL.md) | Decide which user journeys to verify, how to split them into independent cases, and what evidence proves each case passed. |
+| [`swift-macos-e2e`](skills/swift-macos-e2e/SKILL.md) | Implement, review, and run native macOS E2E tests with XCUITest or a standalone Swift runner. |
+| [`create-markdown-rule-docs`](skills/create-markdown-rule-docs/SKILL.md) | Document Markdown ESLint rule behavior, options, examples, and autofix limits in English and Chinese. |
+| [`git-commit`](skills/git-commit/SKILL.md) | Draft a Conventional Commit message from staged or unstaged changes and the repository's conventions. |
+| [`create-pr-description`](skills/create-pr-description/SKILL.md) | Draft or review a GitHub PR title and body from the branch diff and available verification results. |
+| [`pr-feature-comment`](skills/pr-feature-comment/SKILL.md) | Draft a PR comment that explains what a feature does and walks reviewers through using it. |
+
+## Install and Upgrade
+
+Use the Skills CLI to see which skills are available from this repository.
+
+```bash
+npx skills add Fan-s-Collective/skills --list
+```
+
+Install a single skill in the current project.
+
+```bash
+npx skills add Fan-s-Collective/skills --skill e2e-test-design
+```
+
+Add `--global` to make the skill available across projects, or `--agent codex` to select a specific agent.
+
+Update an installed skill with `npx skills update e2e-test-design`.
 
 ## Usage
 
-Ask your coding agent to use the skill when you need a commit message:
+Ask your agent for the outcome you need. You can also invoke an installed skill explicitly, for example with `$e2e-test-design` in Codex.
 
-```text
-Use $git-commit to generate a commit message for my current changes.
-```
-
-You can also be more specific:
-
-```text
-Use $git-commit to write a commit message from staged changes only.
-```
-
-```text
-Use $git-commit to review this commit message and make it follow the repo convention.
-```
-
-The skill instructs the agent to:
-
-- inspect `git status --short`
-- prefer `git diff --staged` when staged changes exist
-- use `git diff` for unstaged changes when needed
-- read local commit convention files such as `CONTRIBUTING.md` or `COMMIT_CONVENTION.md`
-- choose a Conventional Commits type and repository-specific scope
-- keep the subject brief and focused on the core intent
-- add a body only when the header cannot summarize the important changes clearly
-- format the body as concise unordered-list items that summarize the modifications
-
-## Output Format
-
-The generated header follows Conventional Commits:
-
-```text
-<type>(<scope>): <subject>
-```
-
-Examples:
-
-```text
-docs(readme): document git commit skill
-```
-
-```text
-chore: align package metadata for skill publishing
-```
-
-When important changes need more detail, the skill may include a concise unordered-list body:
-
-```text
-refactor: align release workflow
-
-- refactor: clarify build and publish responsibilities
-- docs: document the updated release process
-```
+- “Use `$prd-writer` to turn this feature brief into requirements and acceptance cases.”
+- “Use `$figma-workflow` to check the button layout and export its icon from this Figma node.”
+- “Use `$e2e-test-design` to decide which save and reopen scenarios we should cover.”
+- “Use `$swift-macos-e2e` to implement the approved scenarios in this app's existing test runner.”
+- “Use `$create-pr-description` to draft a PR title and body from my branch diff and test results.”
 
 ## Troubleshooting
 
 ### No Skills Found
 
-Make sure the repository contains `skills/git-commit/SKILL.md` and that the file has valid YAML frontmatter with both `name` and `description`.
+Use the `--list` command above to confirm the skill name. From a local checkout, run `npx skills add ./skills --list` at the repository root. Check that the skill folder contains a `SKILL.md` with `name` and `description` in its YAML frontmatter.
 
 ### Skill Not Loading
 
-Verify that the skill was installed to the directory used by your agent. For Codex, project skills are usually installed under `.agents/skills/`, and global skills under `~/.codex/skills/`.
+Check that you installed the skill for the agent you are using. If you installed it for one project, open that project in your agent.
 
 ### Generic Commit Messages
 
-Ask the agent to inspect the current diff again, and check whether your repository has a local commit convention file. This skill is designed to derive scope and wording from the actual changed paths and local project conventions.
+Ask `$git-commit` to inspect the current diff and point it to your repository's commit conventions if they are documented separately.
 
 ## Related Links
 
@@ -135,4 +73,4 @@ Ask the agent to inspect the current diff again, and check whether your reposito
 
 ## License
 
-MIT
+[MIT](LICENSE)
