@@ -5,21 +5,13 @@ description: "适用于 Figma 项目初始化、设计和维护，以及根据�
 
 ## 初始化检查
 
-每次开始 Figma 任务时，先在目标工程目录单独运行 [初始化脚本](scripts/setup.mjs) 的 `check`，包括只给出 `node-id` 或已提供完整链接的请求。使用当前技能的绝对路径，不要与查找文件、读取设计规范或调用 Figma MCP 并行执行。
+每次开始 Figma 任务时，必须先在目标工程单独执行 [初始化脚本](scripts/setup.mjs) 的 `check` 命令。按 [工程映射规则](references/setup/project-mapping.md#检查参数) 传入已知信息，用户要求初始化时加 `--initialize`。
 
-```sh
-node /path/to/figma-workflow/scripts/setup.mjs check
-```
+- `ready` 时，静默使用返回的 `fileKey` 继续任务。
+- `needs-setup` 时，暂停原始任务，立即按 [项目初始化](references/setup/index.md) 执行。
+- 检查失败或结果无法识别时，停止并报告原因。
 
-按 [工程映射规则](references/setup/project-mapping.md) 传入已知的 `--project-dir`、`--file-url` 和 `--role`。用户要求初始化时加 `--initialize`。
-
-根据 `check` 返回的 `nextAction` 执行下一步。
-
-- **`ask-user`** 立即向用户提出 `questions` 中的全部问题并等待回答。Codex 优先使用 `request_user_input_async`，其他客户端使用 `AskUserQuestion` 或等效工具。没有可用工具时直接在对话中提问。收到回答后补齐参数，重新运行 `check`。
-- **`initialize`** 只执行 [项目初始化（Setup）](references/setup/index.md) 所需的操作。保存映射后重新检查。
-- **`continue`** 仅当 `check` 返回 `ready` 时，静默使用返回的 `fileKey` 执行原始任务。
-
-在 `needs-setup` 期间暂停原始任务。不得从浏览器标签页、历史会话或记忆推断目标文件，也不得提前读取或修改目标节点。检查失败或结果无法识别时，停止并报告原因。
+从浏览器标签页、历史会话或记忆推断出的候选文件，必须经用户确认后才能使用。
 
 ## 参考规范
 

@@ -34,6 +34,17 @@ function readConfig(configPath) {
       throw new Error(`Invalid project mapping for ${projectDir}`)
     }
   }
+  if (config.pendingSetup !== undefined) {
+    const pending = config.pendingSetup
+    if (!pending || typeof pending !== 'object' || Array.isArray(pending)) {
+      throw new Error(`Invalid pending setup in ${configPath}`)
+    }
+    for (const [directory, role] of Object.entries(pending)) {
+      if (!Object.hasOwn(config.projects, directory) || !roles.some(item => item.value === role)) {
+        throw new Error(`Invalid pending setup for ${directory}`)
+      }
+    }
+  }
   return config
 }
 
@@ -69,6 +80,20 @@ function parseFileKey(fileUrl) {
 function inspect(config, projectDir, fileKey, role, initialize) {
   const mapping = findMapping(config.projects, projectDir)
   const resolvedFileKey = fileKey ?? mapping?.[1] ?? null
+  const pendingRole = mapping && config.pendingSetup?.[mapping[0]]
+  if (pendingRole && !initialize) {
+    if (resolvedFileKey !== mapping[1] || (role && role !== pendingRole)) {
+      throw new Error('Pending setup differs from this request. Confirm the project mapping before reinitializing with --initialize.')
+    }
+    return {
+      status: 'needs-setup',
+      nextAction: 'initialize',
+      projectDir: mapping[0],
+      fileKey: mapping[1],
+      role: pendingRole,
+      questions: [],
+    }
+  }
   if (mapping && !initialize) {
     return {
       status: 'ready',
@@ -79,8 +104,9 @@ function inspect(config, projectDir, fileKey, role, initialize) {
     }
   }
 
+  const resolvedRole = role ?? pendingRole
   const questions = []
-  if (!role) {
+  if (!resolvedRole) {
     questions.push({
       id: 'role',
       header: '当前角色',
@@ -97,17 +123,17 @@ function inspect(config, projectDir, fileKey, role, initialize) {
   }
   return {
     status: 'needs-setup',
-    nextAction: questions.length ? 'ask-user' : 'initialize',
+    nextAction: questions.length ? 'ask-user' : 'save',
     projectDir,
     fileKey: resolvedFileKey,
-    role: role ?? null,
+    role: resolvedRole ?? null,
     questions,
   }
 }
 
-function saveMapping(configPath, projectDir, fileKey, role) {
+function updateMapping(command, configPath, projectDir, fileKey, role) {
   if (!role) {
-    throw new Error('Confirm the role before saving the project mapping')
+    throw new Error('Expected --role for setup')
   }
   mkdirSync(dirname(configPath), { recursive: true })
   const lockPath = `${configPath}.lock`
@@ -116,18 +142,30 @@ function saveMapping(configPath, projectDir, fileKey, role) {
   try {
     const config = readConfig(configPath)
     const resolvedFileKey = fileKey ?? findMapping(config.projects, projectDir)?.[1]
-    if (!resolvedFileKey) {
-      throw new Error('Confirm the Figma file URL before saving the project mapping')
+    if (command === 'complete') {
+      if (config.pendingSetup?.[projectDir] !== role || config.projects[projectDir] !== fileKey) {
+        throw new Error('No matching pending setup. Run check again.')
+      }
+      delete config.pendingSetup[projectDir]
     }
-    config.projects[projectDir] = resolvedFileKey
+    else {
+      if (!resolvedFileKey) {
+        throw new Error('Confirm the Figma file URL before saving the project mapping')
+      }
+      config.projects[projectDir] = resolvedFileKey
+      config.pendingSetup ??= {}
+      config.pendingSetup[projectDir] = role
+    }
     writeFileSync(tempPath, `${JSON.stringify(config, null, 2)}\n`, { flag: 'wx', mode: 0o600 })
     renameSync(tempPath, configPath)
-    return {
-      status: 'ready',
-      nextAction: 'verify',
-      projectDir,
-      fileKey: resolvedFileKey,
+    const saved = readConfig(configPath)
+    const expectedRole = command === 'save'
+      ? role
+      : undefined
+    if (saved.projects[projectDir] !== resolvedFileKey || saved.pendingSetup?.[projectDir] !== expectedRole) {
+      throw new Error('Failed to verify the saved setup state')
     }
+    return inspect(saved, projectDir)
   }
   finally {
     rmSync(tempPath, { force: true })
@@ -148,19 +186,26 @@ try {
         default: resolve(homedir(), '.agents/.figma-projects.json'),
       },
       'file-url': { type: 'string' },
+      'file-key': { type: 'string' },
       'role': { type: 'string' },
       'initialize': { type: 'boolean', default: false },
     },
   })
   const [command] = positionals
-  if (positionals.length !== 1 || !['check', 'save'].includes(command)) {
-    throw new Error('Usage: node setup.mjs <check|save> [--project-dir <path>] [--file-url <url>] [--role <designer|developer|both>] [--initialize]')
+  if (positionals.length !== 1 || !['check', 'save', 'complete'].includes(command)) {
+    throw new Error('Usage: node setup.mjs <check|save|complete> [--project-dir <path>] [--file-url <url> | --file-key <key>] [--role <designer|developer|both>] [--initialize]')
   }
   const projectDir = resolve(values['project-dir'])
   if (!statSync(projectDir).isDirectory()) {
     throw new Error(`Expected a project directory: ${projectDir}`)
   }
-  const fileKey = parseFileKey(values['file-url'])
+  if (command === 'complete' && (!values['file-key'] || values['file-url'] !== undefined)) {
+    throw new Error('Expected --file-key for complete')
+  }
+  if (command !== 'complete' && values['file-key'] !== undefined) {
+    throw new Error('Use --file-url for check or save')
+  }
+  const fileKey = values['file-key'] ?? parseFileKey(values['file-url'])
   const role = values.role
   if (role && !roles.some(item => item.value === role)) {
     throw new Error(`Invalid role: ${role}`)
@@ -168,7 +213,7 @@ try {
   const configPath = resolve(values.config)
   const result = command === 'check'
     ? inspect(readConfig(configPath), projectDir, fileKey, role, values.initialize)
-    : saveMapping(configPath, projectDir, fileKey, role)
+    : updateMapping(command, configPath, projectDir, fileKey, role)
   console.log(JSON.stringify(result))
 }
 catch (error) {
