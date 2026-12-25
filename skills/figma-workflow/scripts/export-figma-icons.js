@@ -1,4 +1,6 @@
+/* global figma:readonly */
 // Run in the Figma Plugin API with the source file key and confirmed icon node IDs.
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- The documented Figma MCP snippet appends the call.
 async function exportIcons({ fileKey, icons }) {
   if (!fileKey || figma.fileKey !== fileKey)
     throw new Error('请在指定的 Figma 文件执行导出')

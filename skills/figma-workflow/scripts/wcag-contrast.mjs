@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import process from 'node:process'
+
 const usage = [
   'Usage: node wcag-contrast.mjs <foreground-hex> <background-hex>',
   '       node wcag-contrast.mjs --swatch <background-hex>',
